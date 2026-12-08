@@ -1,0 +1,40 @@
+
+[mcp_servers.unity]
+command = "/home/meisam/.local/bin/unity"
+args = ["mcp","--tool-groups"]
+
+[mcp_servers.unity.tools.scene]
+approval_mode = "approve"
+
+[mcp_servers.unity.tools.editor]
+approval_mode = "approve"
+
+[mcp_servers.unity.tools.script]
+approval_mode = "approve"
+
+[mcp_servers.unity.tools.console]
+approval_mode = "approve"
+
+[mcp_servers.unity.tools.gameobject]
+approval_mode = "approve"
+
+[mcp_servers.unity.tools.component]
+approval_mode = "approve"
+
+[mcp_servers.unity.tools.build]
+approval_mode = "approve"
+
+[mcp_servers.unity.tools.script_eval]
+approval_mode = "approve"
+
+[sandbox_workspace_write]
+network_access = true
+
+[features.network_proxy]
+enabled = true
+allow_local_binding = false
+
+[features.network_proxy.domains]
+localhost = "allow"
+"127.0.0.1" = "allow"
+"::1" = "allow"
