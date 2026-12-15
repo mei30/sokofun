@@ -1,0 +1,153 @@
+using System;
+using System.Collections.Generic;
+using Sokoban.Core;
+using UnityEngine;
+
+namespace Sokoban.Gameplay
+{
+    /// <summary>Builds placeholder board and entity views from authoritative Sokoban data.</summary>
+    public sealed class BoardRenderer : MonoBehaviour
+    {
+        [Header("Board")]
+        [SerializeField, Min(0.1f)] private float _cellSize = 1f;
+        [SerializeField, Range(0.5f, 1f)] private float _tileFill = 0.92f;
+        [SerializeField] private Color _floorColor = new Color(0.88f, 0.87f, 0.82f);
+        [SerializeField] private Color _wallColor = new Color(0.18f, 0.25f, 0.31f);
+        [SerializeField] private Color _goalColor = new Color(0.24f, 0.62f, 0.59f);
+
+        [Header("Entities")]
+        [SerializeField, Range(0.5f, 1f)] private float _entityFill = 0.76f;
+        [SerializeField] private Color _playerColor = new Color(0.25f, 0.43f, 0.76f);
+        [SerializeField] private Color _boxColor = new Color(0.86f, 0.48f, 0.22f);
+
+        private readonly List<Transform> _boxViews = new List<Transform>();
+        private Transform _generatedRoot;
+        private Transform _playerView;
+        private BoardCameraFitter _cameraFitter;
+        private LevelDefinition _definition;
+
+        /// <summary>Gets the player view transform for presentation-layer animation.</summary>
+        public Transform PlayerView => _playerView;
+
+        /// <summary>Gets box view transforms in the same stable order as GridState.BoxPositions.</summary>
+        public IReadOnlyList<Transform> BoxViews => _boxViews;
+
+        private void Awake()
+        {
+            _cameraFitter = GetComponentInChildren<BoardCameraFitter>(true);
+        }
+
+        /// <summary>Builds board tiles and places entity views from the level and current state.</summary>
+        public void Build(LevelDefinition definition, GridState state)
+        {
+            if (definition == null) throw new ArgumentNullException(nameof(definition));
+            if (state == null) throw new ArgumentNullException(nameof(state));
+
+            _definition = definition;
+            Transform previousRoot = _generatedRoot;
+            var newRootObject = new GameObject("GeneratedBoard");
+            _generatedRoot = newRootObject.transform;
+            _generatedRoot.SetParent(transform, false);
+            _generatedRoot.localPosition = Vector3.zero;
+            _generatedRoot.localRotation = Quaternion.identity;
+            _generatedRoot.localScale = Vector3.one;
+
+            if (previousRoot != null)
+            {
+                previousRoot.gameObject.SetActive(false);
+                Destroy(previousRoot.gameObject);
+            }
+
+            _boxViews.Clear();
+            _playerView = null;
+            for (int y = 0; y < definition.Height; y++)
+            {
+                for (int x = 0; x < definition.Width; x++)
+                {
+                    var point = new GridPoint(x, y);
+                    Vector3 position = GridToLocalPosition(point);
+                    bool isFloor = definition.IsTraversable(point);
+                    CreateSquare(isFloor ? "Floor" : "Wall", position, isFloor ? _floorColor : _wallColor,
+                        _cellSize * _tileFill, isFloor ? 0 : 1);
+
+                    if (definition.IsGoal(point))
+                        CreateSquare("Goal", position + new Vector3(0f, 0f, -0.01f), _goalColor,
+                            _cellSize * 0.36f, 2);
+                }
+            }
+
+            _playerView = CreateSquare("Player", GridToLocalPosition(state.PlayerPosition) + new Vector3(0f, 0f, -0.02f),
+                _playerColor, _cellSize * _entityFill, 4).transform;
+
+            for (int i = 0; i < state.BoxPositions.Count; i++)
+            {
+                Transform box = CreateSquare("Box", GridToLocalPosition(state.BoxPositions[i]) + new Vector3(0f, 0f, -0.03f),
+                    _boxColor, _cellSize * _entityFill, 5).transform;
+                _boxViews.Add(box);
+            }
+
+            if (_cameraFitter == null)
+                _cameraFitter = GetComponentInChildren<BoardCameraFitter>(true);
+            if (_cameraFitter != null)
+                _cameraFitter.FitToBoard(transform.position, definition.Width, definition.Height, _cellSize);
+        }
+
+        /// <summary>Snaps entity views to the supplied authoritative state.</summary>
+        public void SyncEntities(GridState state)
+        {
+            if (state == null) throw new ArgumentNullException(nameof(state));
+            if (_definition == null || _playerView == null || state.BoxPositions.Count != _boxViews.Count)
+                throw new InvalidOperationException("Build the board with a matching level and state before syncing entities.");
+
+            _playerView.localPosition = GridToLocalPosition(state.PlayerPosition) + new Vector3(0f, 0f, -0.02f);
+            for (int i = 0; i < _boxViews.Count; i++)
+                _boxViews[i].localPosition = GridToLocalPosition(state.BoxPositions[i]) + new Vector3(0f, 0f, -0.03f);
+        }
+
+        /// <summary>Converts a grid cell into a centered board-local world position.</summary>
+        public Vector3 GridToLocalPosition(GridPoint point)
+        {
+            if (_definition == null)
+                throw new InvalidOperationException("Build the board before converting grid positions.");
+
+            float x = (point.X - (_definition.Width - 1) * 0.5f) * _cellSize;
+            float y = (point.Y - (_definition.Height - 1) * 0.5f) * _cellSize;
+            return new Vector3(x, y, 0f);
+        }
+
+        private SpriteRenderer CreateSquare(string objectName, Vector3 localPosition, Color color, float size, int sortingOrder)
+        {
+            var tile = new GameObject(objectName);
+            tile.transform.SetParent(_generatedRoot, false);
+            tile.transform.localPosition = localPosition;
+            tile.transform.localScale = new Vector3(size, size, 1f);
+
+            SpriteRenderer renderer = tile.AddComponent<SpriteRenderer>();
+            renderer.sprite = WhiteSquareSprite.Value;
+            renderer.color = color;
+            renderer.sortingOrder = sortingOrder;
+            return renderer;
+        }
+
+        private static class WhiteSquareSprite
+        {
+            private static Sprite _value;
+
+            public static Sprite Value
+            {
+                get
+                {
+                    if (_value == null)
+                    {
+                        Texture2D texture = Texture2D.whiteTexture;
+                        _value = Sprite.Create(texture,
+                            new Rect(0f, 0f, texture.width, texture.height),
+                            new Vector2(0.5f, 0.5f), texture.width);
+                    }
+
+                    return _value;
+                }
+            }
+        }
+    }
+}
