@@ -14,6 +14,8 @@ namespace Sokoban.Gameplay
         [SerializeField] private Button _downButton;
         [SerializeField] private Button _leftButton;
         [SerializeField] private Button _rightButton;
+        [SerializeField] private Button _undoButton;
+        [SerializeField] private Button _restartButton;
 
         private InputAction _moveAction;
         private InputAction _undoAction;
@@ -111,6 +113,10 @@ namespace Sokoban.Gameplay
 
         private void OnRestartPerformed(InputAction.CallbackContext context) => _controller.Restart();
 
+        private void OnUndoButtonClicked() => _controller.Undo();
+
+        private void OnRestartButtonClicked() => _controller.Restart();
+
         private void RequestMove(MoveDirection direction)
         {
             if (_controller != null)
@@ -123,6 +129,8 @@ namespace Sokoban.Gameplay
             if (_downButton != null) _downButton.onClick.AddListener(MoveDown);
             if (_leftButton != null) _leftButton.onClick.AddListener(MoveLeft);
             if (_rightButton != null) _rightButton.onClick.AddListener(MoveRight);
+            if (_undoButton != null) _undoButton.onClick.AddListener(OnUndoButtonClicked);
+            if (_restartButton != null) _restartButton.onClick.AddListener(OnRestartButtonClicked);
         }
 
         private void RemoveButtonListeners()
@@ -131,6 +139,8 @@ namespace Sokoban.Gameplay
             if (_downButton != null) _downButton.onClick.RemoveListener(MoveDown);
             if (_leftButton != null) _leftButton.onClick.RemoveListener(MoveLeft);
             if (_rightButton != null) _rightButton.onClick.RemoveListener(MoveRight);
+            if (_undoButton != null) _undoButton.onClick.RemoveListener(OnUndoButtonClicked);
+            if (_restartButton != null) _restartButton.onClick.RemoveListener(OnRestartButtonClicked);
         }
     }
 }

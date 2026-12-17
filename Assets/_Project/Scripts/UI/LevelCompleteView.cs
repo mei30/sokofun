@@ -2,6 +2,7 @@ using System;
 using Sokoban.Gameplay;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Sokoban.UI
 {
@@ -12,11 +13,12 @@ namespace Sokoban.UI
         [SerializeField] private GameObject _panel;
         [SerializeField] private TMP_Text _titleText;
         [SerializeField] private TMP_Text _messageText;
+        [SerializeField] private Button _replayButton;
 
         private void Awake()
         {
-            if (_gameController == null || _panel == null || _titleText == null || _messageText == null)
-                throw new InvalidOperationException("Assign the GameController, panel, title, and message references to LevelCompleteView.");
+            if (_gameController == null || _panel == null || _titleText == null || _messageText == null || _replayButton == null)
+                throw new InvalidOperationException("Assign the GameController, panel, title, message, and replay button references to LevelCompleteView.");
 
             _panel.SetActive(false);
         }
@@ -25,19 +27,30 @@ namespace Sokoban.UI
         {
             if (_gameController != null)
                 _gameController.LevelCompleted += Show;
+            if (_replayButton != null)
+                _replayButton.onClick.AddListener(ReplayLevel);
         }
 
         private void OnDisable()
         {
             if (_gameController != null)
                 _gameController.LevelCompleted -= Show;
+            if (_replayButton != null)
+                _replayButton.onClick.RemoveListener(ReplayLevel);
         }
 
         private void Show(int levelNumber, int moveCount)
         {
             _titleText.text = "LEVEL COMPLETE";
-            _messageText.text = $"Level {levelNumber} solved in {moveCount} moves.";
+            int pushCount = _gameController.CurrentState != null ? _gameController.CurrentState.PushCount : 0;
+            _messageText.text = $"Level {levelNumber} solved in {moveCount} moves and {pushCount} pushes.";
             _panel.SetActive(true);
+        }
+
+        private void ReplayLevel()
+        {
+            _panel.SetActive(false);
+            _gameController.Restart();
         }
     }
 }

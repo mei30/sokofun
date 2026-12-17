@@ -34,6 +34,9 @@ namespace Sokoban.Gameplay
         /// <summary>Gets the definition for the active level, if initialized.</summary>
         public LevelDefinition ActiveDefinition => _session?.Definition;
 
+        /// <summary>Gets the displayed one-based level number.</summary>
+        public int LevelNumber => _levelNumber;
+
         /// <summary>Gets the authoritative runtime state for the active level, if initialized.</summary>
         public GridState CurrentState => _session?.State;
 
