@@ -131,7 +131,11 @@ namespace Sokoban.Gameplay
             _isAnimating = false;
             _presentationRoutine = null;
             if (isWin)
+            {
+                if (SaveManager.Instance != null)
+                    SaveManager.Instance.RecordLevelCompletion(_levelNumber, targetState.MoveCount);
                 LevelCompleted?.Invoke(_levelNumber, targetState.MoveCount);
+            }
         }
 
         private IEnumerator ShakePlayer()
@@ -168,6 +172,8 @@ namespace Sokoban.Gameplay
             }
 
             _isAnimating = false;
+            if (SaveManager.Instance != null)
+                SaveManager.Instance.Save();
             if (_session != null && _boardRenderer != null)
                 _boardRenderer.SyncEntities(_session.State);
         }
