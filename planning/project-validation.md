@@ -31,13 +31,13 @@ This phase checks that the planning documents form one coherent, traceable plan 
 
 ### PV-01 — Product Identity and the meaning of “faithful”
 
-**Resolved 2026-11-27:** “Faithful recreation” means preserving the original push-only rules and original 50-level set; approved QoL features remain in scope, and modern visual presentation is the primary differentiator.
+**Updated 2026-12-18:** Preserve the original push-only rules and use source levels 1–150 from the user-selected nMusacchio collection; approved QoL features remain in scope, and modern visual presentation is the primary differentiator. The source repository includes an MIT license, while individual puzzle authorship is not documented; retain this as a release review item.
 
 The Product Identity statement and assumption log were updated in discovery.md. This gives M4 a stable art direction without adding mechanics or expanding scope.
 
 ## Remaining project obligations (not planning blockers)
 
-- T3.1 must verify the source and license/rights for the level set before shipping it. The existing “public domain” label is not treated as verified evidence.
+- T3.1 records the selected repository and retains its MIT notice. Recheck the missing per-level authorship/provenance information during T5.4 release review.
 - T0.3 must wait for explicit user approval before editing Unity Build Settings, as required by repository AGENTS.md.
 - M5/T5.1–T5.4 must be completed against real Unity builds and representative devices before claiming release readiness.
 

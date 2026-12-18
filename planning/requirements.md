@@ -99,11 +99,11 @@ Every requirement gets:
 
 | ID | Requirement | Priority | Acceptance Criteria |
 |----|-------------|----------|---------------------|
-| R4.1 | Game includes all 50 original Sokoban levels | M | All 50 levels load correctly; box/goal counts match original data |
+| R4.1 | Game includes the first 150 numbered levels from the selected nMusacchio collection | M | All 150 levels load correctly; each has exactly one player and matching box/goal counts |
 | R4.2 | Levels are stored as text files using standard Sokoban notation | M | Each level parseable from `#`, ` `, `@`, `+`, `$`, `*`, `.` symbols |
 | R4.3 | Levels progress sequentially — complete N to unlock N+1 | M | Level N+1 is inaccessible until level N is solved |
 | R4.4 | Furthest unlocked level persists between sessions | M | On relaunch, player resumes from their last unlocked level |
-| R4.5 | Completing level 50 triggers an end/congratulations state | M | A distinct screen or message appears after the final level is solved |
+| R4.5 | Completing level 150 triggers an end/congratulations state | M | A distinct screen or message appears after the final included level is solved |
 
 **Note:** Sequential-only progression simplifies the save system to a single integer (furthest level reached). Level select screen (R3.7) becomes a navigation tool for already-unlocked levels only.
 
@@ -116,7 +116,7 @@ Every requirement gets:
 | ID | Requirement | Priority | Acceptance Criteria |
 |----|-------------|----------|---------------------|
 | R5.1 | Main Menu screen | M | Displays game title; has Play, Settings, and Quit buttons; all buttons functional |
-| R5.2 | Level Select screen | S | Displays all 50 levels; unlocked levels are selectable; locked levels are visible but disabled |
+| R5.2 | Level Select screen | S | Displays all 150 levels; unlocked levels are selectable; locked levels are visible but disabled |
 | R5.3 | Game / HUD screen | M | Displays current level number, move counter, push counter, Undo button, Restart button |
 | R5.4 | Level Complete screen | M | Shown after solving a level; displays move count, best score, and Next Level button |
 | R5.5 | Settings screen | S | Controls for music volume and SFX volume; settings persist between sessions |

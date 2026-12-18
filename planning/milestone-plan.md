@@ -60,15 +60,15 @@ The milestones cover the Must Have requirements and schedule the agreed Should H
 
 ### M3 — Full level set and progression
 
-**Outcome:** All original 50 levels are playable in order, with progression and progress persistence.
+**Outcome:** The first 150 numbered levels from the selected source are playable in order, with progression and progress persistence.
 
 **Acceptance criteria:**
 
-- All 50 standard-notation text levels are included in original order and parse successfully; box and goal counts match the source set.
+- All 150 standard-notation text levels are included in numbered source order and parse successfully; box and goal counts match the source set.
 - Completing a level unlocks the next; later levels remain visible but disabled until unlocked.
 - Furthest unlocked level and best move count per level persist after relaunch.
 - Best score updates only when a completed run uses fewer moves.
-- Completing level 50 reaches the distinct congratulations state.
+- Completing level 150 reaches the distinct congratulations state.
 
 **Dependencies:** M1 and M2.
 
@@ -120,7 +120,7 @@ M2 depends on both M0 and M1. M3 depends on M1 and M2. M4 depends on M2 and M3. 
 |------|--------|---------------------------|
 | Visual assets drift from the approved identity | Rework or inconsistent visuals | Use the approved discovery statement as the M4 art-direction reference. |
 | Android, Windows, and Linux behavior differs | Late input, build, or layout failures | Validate target builds incrementally in M0/M2 and repeat representative checks in M5. |
-| Parsing or curating the original 50 levels exposes format errors | Blocks progression and release | Validate the complete set in M3 and preserve source attribution/license evidence. |
+| Parsing or curating the selected 150 levels exposes format errors | Blocks progression and release | Validate the complete set in M3 and preserve source attribution/license evidence. |
 | Scope expands beyond a solo ship-and-done release | Delays core delivery | Keep task scope tied to requirement IDs; protect Must Have criteria and cut Credits first if necessary. |
 | UI responsiveness is difficult across aspect ratios | Clipping or unusable controls | Use the approved responsive uGUI approach and test representative aspect ratios before M5. |
 

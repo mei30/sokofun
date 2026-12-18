@@ -41,7 +41,7 @@ Our guiding principle: **just enough structure to ship cleanly.**
 **Rules:**
 - `Bootstrap` initializes `AudioManager` and `SaveManager`, then loads `MainMenu` in single mode
 - `MainMenu` and `Game` replace one another in single mode; the service root objects persist with `DontDestroyOnLoad`
-- All 50 levels are loaded within the single `Game` scene by swapping level data — no per-level scenes
+- All 150 levels are loaded within the single `Game` scene by swapping level data — no per-level scenes
 
 ---
 
@@ -89,7 +89,7 @@ Our guiding principle: **just enough structure to ship cleanly.**
 | Asset | Description |
 |-------|-------------|
 | Level text (`TextAsset`) | One standard-notation `.txt` file per level; this is the source format required by R4.2 |
-| `LevelCatalog` (ScriptableObject) | Ordered list of the 50 text asset references; `GameController` selects by index |
+| `LevelCatalog` (ScriptableObject) | Ordered list of the 150 text asset references; `GameController` selects by index |
 
 **Loading flow:**
 1. `GameController` receives a level index (0–49)
@@ -112,7 +112,7 @@ Our guiding principle: **just enough structure to ship cleanly.**
 - Best score is the lowest move count recorded for a completed level. Push count is displayed for the current run but is not a score requirement and is not persisted.
 - `SaveManager` is created in `Bootstrap`, survives scene loads, validates/clamps values on read, and exposes typed methods rather than raw keys.
 - Save progress when a level is completed and when leaving gameplay; save volume when settings change. Call `PlayerPrefs.Save()` at these checkpoints, not every move.
-- Advancing from a completed level updates the furthest unlocked level, capped at level 50. Completing level 50 records completion and leads to the congratulations state.
+- Advancing from a completed level updates the furthest unlocked level, capped at level 150. Completing level 150 records completion and leads to the congratulations state.
 
 ## 5. Animation Approach
 
@@ -200,7 +200,7 @@ Core logic has no dependency on UnityEngine, views, UI, audio, or persistence.
 | # | Decision | Rationale | Date |
 |---|----------|-----------|------|
 | A1 | Use `PlayerPrefs` for local progress, best move counts, and audio settings | The release has no account or cloud-save requirement | 2026-11-27 |
-| A2 | Reference the 50 level text assets from one ordered `LevelCatalog` ScriptableObject | Preserves text files as the source format and makes original ordering explicit | 2026-11-27 |
+| A2 | Reference the 150 level text assets from one ordered `LevelCatalog` ScriptableObject | Preserves text files as the source format and makes selected source order explicit | 2026-12-18 |
 | A3 | Use built-in coroutines for movement animation; do not add a tween package | Meets the 150 ms animation design without adding dependencies | 2026-11-27 |
 | A4 | Use uGUI for responsive menus and the gameplay HUD | Already included and supports planned touch and desktop UI | 2026-11-27 |
 | A5 | Route music and SFX through separate AudioMixer groups owned by one persistent `AudioManager` | Supports independent volume controls and centralizes playback | 2026-11-27 |

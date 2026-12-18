@@ -113,7 +113,7 @@ Game (playing)
     ├── Menu button ──► Main Menu (immediate, no pause screen)
     └── Undo / Restart stay within Game screen
 
-Level Complete (level 50)
+Level Complete (level 150)
     └──► Congratulations screen ──► Main Menu
 ```
 
@@ -130,7 +130,7 @@ Level Complete (level 50)
 
 | Field | Decision |
 |-------|----------|
-| Level ordering | Original order — levels 1–50 as published |
+| Level ordering | Source order — levels 1–150 as numbered in the selected collection |
 | Curation work | None — zero reordering or grouping |
 | Difficulty expectation | Communicated to player implicitly; no difficulty labels needed |
 
@@ -148,4 +148,4 @@ Level Complete (level 50)
 | GD4 | Movement animation: 150ms; Input blocked during animation | ✅ | 2026-11-26 |
 | GD5 | Win state triggers immediately; Level Complete appears after the final 150 ms move animation, with no celebration effect | ✅ | 2026-11-26 |
 | GD6 | No pause menu — simple Menu button exits to Main Menu | ✅ | 2026-11-26 |
-| GD7 | Levels in original order 1–50; no reordering or grouping | ✅ | 2026-11-26 |
+| GD7 | Levels in selected source order 1–150; no reordering or grouping | ✅ Updated | 2026-12-18 |

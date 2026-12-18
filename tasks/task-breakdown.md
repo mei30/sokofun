@@ -148,21 +148,21 @@ Task IDs use `T<milestone>.<number>`. A task is complete only when its acceptanc
 
 ## M3 — Full level set and progression
 
-### T3.1 — Verify the source and license for all 50 levels
+### T3.1 — Verify the source and license for the selected 150 levels
 
 **Depends on:** None  
 **Covers:** R4.1, R6.9
 
-- Record the canonical source and license/rights evidence for the complete original level set.
-- Confirm the supplied order is the original published order intended by the requirements.
-- Escalate any rights or source ambiguity for a user decision before shipping the set.
+- Record `nMusacchio/sokoban` and its `niveles.txt` as the selected source; retain the repository's MIT notice and attribution with the content.
+- Use source entries 1–150 in numbered order; the source has 155 entries.
+- Keep the source's lack of per-level authorship/provenance information documented and review it before release.
 
 ### T3.2 — Import and validate the complete level catalog
 
 **Depends on:** T3.1, T1.2  
 **Covers:** R4.1–R4.2
 
-- Add all 50 text files under `Assets/_Project/Data/Levels/` and reference them in original order from one LevelCatalog.
+- Add the first 150 numbered text files under `Assets/_Project/Data/Levels/` and reference them in source order from one LevelCatalog.
 - A validation pass parses every entry and reports index/name for failures.
 - All levels have exactly one player and matching box/goal counts; source data is preserved.
 
@@ -181,9 +181,9 @@ Task IDs use `T<milestone>.<number>`. A task is complete only when its acceptanc
 **Depends on:** T3.2, T3.3  
 **Covers:** R3.7, R4.3–R4.5, R5.2, R5.4
 
-- Level Select shows all 50 levels; only reached/unlocked levels can be selected.
+- Level Select shows all 150 levels; only reached/unlocked levels can be selected.
 - Completing level N unlocks N+1 and persists furthest unlocked level.
-- Next Level works for levels 1–49; completing level 50 opens the distinct congratulations flow.
+- Next Level works for levels 1–149; completing level 150 opens the distinct congratulations flow.
 - Level Complete displays current moves and the saved best move count.
 
 ## M4 — Complete player experience
@@ -193,7 +193,7 @@ Task IDs use `T<milestone>.<number>`. A task is complete only when its acceptanc
 **Depends on:** Approved Phase 5 plan  
 **Covers:** Discovery decisions D3/D5; R6.7–R6.8
 
-- Record the approved product identity: preserve original rules and 50 levels, with modern visual presentation as the primary differentiator and QoL features in scope.
+- Record the approved product identity: preserve original rules and the selected 150 levels, with modern visual presentation as the primary differentiator and QoL features in scope.
 - Translate the approved calm, focused, modern direction into a palette and asset style guide before final art production.
 - Final assets meet that guide and remain consistent across game sprites and UI.
 
@@ -286,7 +286,7 @@ Task IDs use `T<milestone>.<number>`. A task is complete only when its acceptanc
 
 - M0's build scene list requires explicit user authorization before changing Unity Build Settings, per repository AGENTS.md. T0.3 cannot begin until that authorization is given.
 - T4.1 uses the approved discovery direction as an art-production reference.
-- T3.1 is a rights/source gate: do not ship the original level set if source or license evidence is unresolved.
+- T3.1 records the selected repository's MIT license and attribution. Per-level authorship is not stated by that repository and remains a release review item.
 - Test planning is included, but tests are run during implementation and validation, not during this planning phase.
 
 ## Requirement traceability

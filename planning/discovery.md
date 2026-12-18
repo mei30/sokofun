@@ -30,10 +30,10 @@ Skipping discovery is the most common reason solo projects get abandoned — not
 | Genre | Grid-based puzzle (Sokoban) | ✅ Confirmed |
 | Core mechanic | Push boxes onto goals — unchanged from original rules | ✅ Confirmed |
 | Tone / style | Modern / clean visual aesthetic | ✅ Confirmed |
-| Scope signal | Faithful recreation preserves original push-only rules and the 50-level set; approved QoL features remain in scope | ✅ Confirmed |
+| Scope signal | Preserve original push-only rules and include the first 150 numbered levels from the user-selected nMusacchio collection; approved QoL features remain in scope | ✅ Confirmed |
 
 **Identity statement:**
-> "A faithful recreation of Sokoban's original push-only rules and 50-level set, presented with a modern visual style and quality-of-life features for puzzle enthusiasts and curious newcomers."
+> "A faithful recreation of Sokoban's original push-only rules, with 150 numbered levels from the selected nMusacchio collection, presented with a modern visual style and quality-of-life features for puzzle enthusiasts and curious newcomers."
 
 ---
 
@@ -64,11 +64,11 @@ Skipping discovery is the most common reason solo projects get abandoned — not
 
 **Differentiators stated:**
 - Modern visual presentation is the primary differentiator for a classic game
-- The original 50 Sokoban levels (public domain) — value is in presentation quality
+- 150 numbered Sokoban levels from the selected nMusacchio collection; retain its MIT notice and source attribution. Provenance for the embedded puzzle layouts remains uncertain; see `planning/level-set-rights.md`.
 
 **Target player:** Puzzle enthusiasts — Sokoban fans wanting a modern version, and curious newcomers drawn in by the visual style.
 
-**Note:** Using the original 50 levels means no level design work. The creative effort concentrates entirely on visual polish, feel, and QoL features.
+**Note:** Using the selected numbered source collection means no level design work. The creative effort concentrates on visual polish, feel, and QoL features.
 
 ---
 
@@ -96,8 +96,8 @@ Build it well, publish it, move on. No planned expansions, updates, or feature a
 |---|----------|--------|------|
 | D1 | Core rules are original Sokoban (push only, one box at a time, all boxes on goals = win) | ✅ Confirmed | 2026-11-26 |
 | D2 | QoL features (undo, restart, move counter, etc.) are in scope if they elevate player experience | ✅ Confirmed | 2026-11-26 |
-| D3 | “Faithful recreation” means preserving original mechanics and the 50-level set while allowing approved QoL features | ✅ Confirmed | 2026-11-27 |
-| D4 | 50 levels using the original public-domain Sokoban level set | ✅ Confirmed | 2026-11-26 |
+| D3 | “Faithful recreation” means preserving original mechanics and using the selected 150-level set while allowing approved QoL features | ✅ Updated | 2026-12-18 |
+| D4 | Use levels 1–150 from the user-selected nMusacchio collection; preserve source and MIT notice | ✅ Confirmed | 2026-12-18 |
 | D5 | Modern visual presentation is the primary product differentiator | ✅ Confirmed | 2026-11-27 |
 | D6 | Product direction: ship and done — no planned post-launch updates or expansions | ✅ Confirmed | 2026-11-26 |
 
