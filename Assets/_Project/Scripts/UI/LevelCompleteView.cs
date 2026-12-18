@@ -107,7 +107,12 @@ namespace Sokoban.UI
             SceneManager.LoadScene("Game", LoadSceneMode.Single);
         }
 
-        private static void ReturnToMenu() => SceneManager.LoadScene("MainMenu", LoadSceneMode.Single);
+        private static void ReturnToMenu()
+        {
+            if (SaveManager.Instance != null)
+                SaveManager.Instance.Save();
+            SceneManager.LoadScene("MainMenu", LoadSceneMode.Single);
+        }
 
         private Button CreateActionButton(string label, Vector2 anchoredPosition)
         {

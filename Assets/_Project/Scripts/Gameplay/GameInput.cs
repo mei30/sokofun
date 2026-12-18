@@ -2,6 +2,7 @@ using Sokoban.Core;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 namespace Sokoban.Gameplay
 {
@@ -49,6 +50,13 @@ namespace Sokoban.Gameplay
 
         private void Update()
         {
+            Keyboard keyboard = Keyboard.current;
+            if (keyboard != null && (keyboard.escapeKey.wasPressedThisFrame || keyboard.backspaceKey.wasPressedThisFrame))
+            {
+                ReturnToMenu();
+                return;
+            }
+
             if (!_hasPendingMove)
                 return;
 
@@ -116,6 +124,13 @@ namespace Sokoban.Gameplay
         private void OnUndoButtonClicked() => _controller.Undo();
 
         private void OnRestartButtonClicked() => _controller.Restart();
+
+        private static void ReturnToMenu()
+        {
+            if (SaveManager.Instance != null)
+                SaveManager.Instance.Save();
+            SceneManager.LoadScene("MainMenu", LoadSceneMode.Single);
+        }
 
         private void RequestMove(MoveDirection direction)
         {

@@ -13,7 +13,6 @@ MonoBehaviour:
   m_Name: LevelCatalog
   m_EditorClassIdentifier: Sokoban.Levels::Sokoban.Levels.LevelCatalog
   _levels:
-  - {fileID: 4900000, guid: e1f13a756b1cb543093183f4cfa06180, type: 3}
   - {fileID: 4900000, guid: 4f40c41dfb85e5960a705546b50b5c92, type: 3}
   - {fileID: 4900000, guid: 33a7f189f225f130ba93fbfcfaf0cfbc, type: 3}
   - {fileID: 4900000, guid: 10a3158ae0b862150a49467641e6ecc4, type: 3}
