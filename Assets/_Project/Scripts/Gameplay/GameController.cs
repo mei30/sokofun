@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using Sokoban.Core;
 using Sokoban.Levels;
+using Sokoban.UI;
 using UnityEngine;
 
 namespace Sokoban.Gameplay
@@ -11,6 +12,7 @@ namespace Sokoban.Gameplay
     public sealed class GameController : MonoBehaviour
     {
         [SerializeField] private TextAsset _levelText;
+        [SerializeField] private LevelCatalog _levelCatalog;
         [SerializeField, Min(1)] private int _levelNumber = 1;
         [SerializeField, Min(0.01f)] private float _moveDuration = 0.15f;
         [SerializeField, Min(0.01f)] private float _invalidShakeDuration = 0.1f;
@@ -46,10 +48,21 @@ namespace Sokoban.Gameplay
         private void Awake()
         {
             _boardRenderer = GetComponent<BoardRenderer>();
-            if (_levelText == null)
-                throw new InvalidOperationException("Assign a parsed Sokoban level text asset to GameController.");
+            if (_levelCatalog == null)
+                _levelCatalog = Resources.Load<LevelCatalog>("LevelCatalog");
+            TextAsset selectedLevel = null;
+            if (_levelCatalog != null && _levelCatalog.Levels.Count > 0)
+            {
+                _levelNumber = Mathf.Clamp(LevelNavigation.ConsumeRequestedLevel(_levelNumber), 1, _levelCatalog.Levels.Count);
+                selectedLevel = _levelCatalog.GetLevel(_levelNumber);
+            }
+            else
+                selectedLevel = _levelText;
 
-            LevelDefinition definition = LevelParser.Parse(_levelText.text);
+            if (selectedLevel == null)
+                throw new InvalidOperationException("Assign a level catalog or a level text asset to GameController.");
+
+            LevelDefinition definition = LevelParser.Parse(selectedLevel.text);
             _session = new GameSession(definition);
             _boardRenderer.Build(definition, _session.State);
         }

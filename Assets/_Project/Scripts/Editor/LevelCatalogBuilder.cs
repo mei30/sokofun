@@ -11,7 +11,7 @@ namespace Sokoban.Editor
     {
         private const int ExpectedLevelCount = 150;
         private const string LevelDirectory = "Assets/_Project/Data/Levels";
-        private const string CatalogPath = "Assets/_Project/Data/LevelCatalog.asset";
+        private const string CatalogPath = "Assets/Resources/LevelCatalog.asset";
 
         [MenuItem("Sokoban/Levels/Validate and Build 150-Level Catalog")]
         public static void BuildAndValidate()

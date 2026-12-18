@@ -3,6 +3,7 @@ using Sokoban.Gameplay;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 namespace Sokoban.UI
 {
@@ -14,6 +15,9 @@ namespace Sokoban.UI
         [SerializeField] private TMP_Text _titleText;
         [SerializeField] private TMP_Text _messageText;
         [SerializeField] private Button _replayButton;
+        private Button _nextButton;
+        private Button _menuButton;
+        private int _completedLevelNumber;
 
         private void Awake()
         {
@@ -29,6 +33,10 @@ namespace Sokoban.UI
                 _gameController.LevelCompleted += Show;
             if (_replayButton != null)
                 _replayButton.onClick.AddListener(ReplayLevel);
+            if (_nextButton != null)
+                _nextButton.onClick.AddListener(NextLevel);
+            if (_menuButton != null)
+                _menuButton.onClick.AddListener(ReturnToMenu);
         }
 
         private void OnDisable()
@@ -37,20 +45,87 @@ namespace Sokoban.UI
                 _gameController.LevelCompleted -= Show;
             if (_replayButton != null)
                 _replayButton.onClick.RemoveListener(ReplayLevel);
+            if (_nextButton != null)
+                _nextButton.onClick.RemoveListener(NextLevel);
+            if (_menuButton != null)
+                _menuButton.onClick.RemoveListener(ReturnToMenu);
         }
 
         private void Show(int levelNumber, int moveCount)
         {
-            _titleText.text = "LEVEL COMPLETE";
+            _completedLevelNumber = levelNumber;
+            bool isFinalLevel = SaveManager.Instance != null && levelNumber >= SaveManager.Instance.LevelCount;
+            _titleText.text = isFinalLevel ? "CONGRATULATIONS!" : "LEVEL COMPLETE";
             int pushCount = _gameController.CurrentState != null ? _gameController.CurrentState.PushCount : 0;
-            _messageText.text = $"Level {levelNumber} solved in {moveCount} moves and {pushCount} pushes.";
+            int bestMoves = SaveManager.Instance != null ? SaveManager.Instance.GetBestMoves(levelNumber) : moveCount;
+            int totalLevels = SaveManager.Instance != null ? SaveManager.Instance.LevelCount : 150;
+            _messageText.text = isFinalLevel
+                ? $"You completed all {totalLevels} levels!\nFinal level: {moveCount} moves and {pushCount} pushes.\nBest: {bestMoves} moves."
+                : $"Level {levelNumber} solved in {moveCount} moves and {pushCount} pushes.\nBest: {bestMoves} moves.";
             _panel.SetActive(true);
+            ConfigureActionButtons(levelNumber, isFinalLevel);
         }
 
         private void ReplayLevel()
         {
             _panel.SetActive(false);
             _gameController.Restart();
+        }
+
+        private void ConfigureActionButtons(int levelNumber, bool isFinalLevel)
+        {
+            if (_nextButton == null)
+            {
+                _nextButton = CreateActionButton("Next Level", new Vector2(0f, -86f));
+                _nextButton.onClick.AddListener(NextLevel);
+            }
+            if (_menuButton == null)
+            {
+                _menuButton = CreateActionButton(isFinalLevel ? "Main Menu" : "Levels", new Vector2(0f, -142f));
+                _menuButton.onClick.AddListener(ReturnToMenu);
+            }
+
+            if (isFinalLevel)
+            {
+                _replayButton.gameObject.SetActive(false);
+                _nextButton.gameObject.SetActive(false);
+                _menuButton.gameObject.SetActive(true);
+                SetButtonLabel(_menuButton, "Main Menu");
+                return;
+            }
+
+            _replayButton.gameObject.SetActive(true);
+            _nextButton.gameObject.SetActive(true);
+            _menuButton.gameObject.SetActive(true);
+            SetButtonLabel(_nextButton, "Next Level");
+            SetButtonLabel(_menuButton, "Levels");
+        }
+
+        private void NextLevel()
+        {
+            LevelNavigation.RequestLevel(_completedLevelNumber + 1);
+            SceneManager.LoadScene("Game", LoadSceneMode.Single);
+        }
+
+        private static void ReturnToMenu() => SceneManager.LoadScene("MainMenu", LoadSceneMode.Single);
+
+        private Button CreateActionButton(string label, Vector2 anchoredPosition)
+        {
+            Button button = Instantiate(_replayButton, _replayButton.transform.parent);
+            button.onClick.RemoveAllListeners();
+            button.name = label.Replace(" ", string.Empty) + "Button";
+            button.transform.SetAsLastSibling();
+            RectTransform rect = button.GetComponent<RectTransform>();
+            rect.anchoredPosition = anchoredPosition;
+            SetButtonLabel(button, label);
+            return button;
+        }
+
+        private static void SetButtonLabel(Button button, string label)
+        {
+            TMP_Text text = button.GetComponentInChildren<TMP_Text>();
+            if (text != null)
+                text.text = label;
         }
     }
 }
