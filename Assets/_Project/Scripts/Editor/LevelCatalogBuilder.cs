@@ -6,26 +6,18 @@ using UnityEngine;
 
 namespace Sokoban.Editor
 {
-    /// <summary>Validates the custom opening level and source levels, then updates their ordered catalog.</summary>
+    /// <summary>Validates the source levels, then updates their ordered catalog.</summary>
     public static class LevelCatalogBuilder
     {
         private const int SourceLevelCount = 150;
-        private const string CustomFirstLevelPath = "Assets/_Project/Data/Levels/Level_Custom_001.txt";
         private const string LevelDirectory = "Assets/_Project/Data/Levels";
         private const string CatalogPath = "Assets/Resources/LevelCatalog.asset";
 
-        [MenuItem("Sokoban/Levels/Validate and Build 151-Level Catalog")]
+        [MenuItem("Sokoban/Levels/Validate and Build 150-Level Catalog")]
         public static void BuildAndValidate()
         {
-            var levels = new List<TextAsset>(SourceLevelCount + 1);
+            var levels = new List<TextAsset>(SourceLevelCount);
             var failures = new List<string>();
-            TextAsset customLevel = AssetDatabase.LoadAssetAtPath<TextAsset>(CustomFirstLevelPath);
-            if (customLevel == null)
-                failures.Add($"Custom first level ({CustomFirstLevelPath}): asset missing.");
-            else if (!LevelParser.TryParse(customLevel.text, out _, out string customError))
-                failures.Add($"Custom first level ({customLevel.name}): {customError}");
-            else
-                levels.Add(customLevel);
 
             for (int i = 1; i <= SourceLevelCount; i++)
             {
