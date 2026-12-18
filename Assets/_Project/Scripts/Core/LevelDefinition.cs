@@ -8,6 +8,7 @@ namespace Sokoban.Core
     public sealed class LevelDefinition
     {
         private readonly HashSet<GridPoint> _walls;
+        private readonly HashSet<GridPoint> _outside;
         private readonly HashSet<GridPoint> _goals;
         private readonly ReadOnlyCollection<GridPoint> _boxPositions;
 
@@ -19,6 +20,8 @@ namespace Sokoban.Core
         public GridPoint PlayerStart { get; }
         /// <summary>Gets all wall positions.</summary>
         public IReadOnlyCollection<GridPoint> Walls { get; }
+        /// <summary>Gets cells representing whitespace outside the enclosed board.</summary>
+        public IReadOnlyCollection<GridPoint> Outside { get; }
         /// <summary>Gets all goal positions.</summary>
         public IReadOnlyCollection<GridPoint> Goals { get; }
         /// <summary>Gets box initial positions in stable level-text order.</summary>
@@ -31,8 +34,9 @@ namespace Sokoban.Core
         /// <param name="goals">Goal cells.</param>
         /// <param name="playerStart">Initial player cell.</param>
         /// <param name="boxStarts">Initial box cells.</param>
+        /// <param name="outside">Optional cells that are whitespace outside the enclosed board.</param>
         /// <exception cref="ArgumentException">Thrown when board contents or entity positions are invalid.</exception>
-        public LevelDefinition(int width, int height, IEnumerable<GridPoint> walls, IEnumerable<GridPoint> goals, GridPoint playerStart, IEnumerable<GridPoint> boxStarts)
+        public LevelDefinition(int width, int height, IEnumerable<GridPoint> walls, IEnumerable<GridPoint> goals, GridPoint playerStart, IEnumerable<GridPoint> boxStarts, IEnumerable<GridPoint> outside = null)
         {
             if (width <= 0) throw new ArgumentOutOfRangeException(nameof(width));
             if (height <= 0) throw new ArgumentOutOfRangeException(nameof(height));
@@ -42,6 +46,9 @@ namespace Sokoban.Core
             Width = width;
             Height = height;
             _walls = CopyAndValidate(walls, "wall");
+            _outside = outside == null ? new HashSet<GridPoint>() : CopyAndValidate(outside, "outside");
+            foreach (GridPoint outsidePoint in _outside)
+                if (_walls.Contains(outsidePoint)) throw new ArgumentException($"The outside cell at {outsidePoint} is also a wall.", nameof(outside));
             _goals = CopyAndValidate(goals, "goal");
             foreach (GridPoint goal in _goals)
                 if (_walls.Contains(goal)) throw new ArgumentException($"The goal at {goal} is on a wall.", nameof(goals));
@@ -60,15 +67,18 @@ namespace Sokoban.Core
             _boxPositions = boxes.AsReadOnly();
             PlayerStart = playerStart;
             Walls = new ReadOnlyCollection<GridPoint>(new List<GridPoint>(_walls));
+            Outside = new ReadOnlyCollection<GridPoint>(new List<GridPoint>(_outside));
             Goals = new ReadOnlyCollection<GridPoint>(new List<GridPoint>(_goals));
         }
 
         /// <summary>Returns true when the cell is inside the board and is not a wall.</summary>
-        public bool IsTraversable(GridPoint point) => IsInside(point) && !_walls.Contains(point);
+        public bool IsTraversable(GridPoint point) => IsInside(point) && !_walls.Contains(point) && !_outside.Contains(point);
         /// <summary>Returns true when the coordinate lies within the rectangular board bounds.</summary>
         public bool IsInside(GridPoint point) => point.X >= 0 && point.X < Width && point.Y >= 0 && point.Y < Height;
         /// <summary>Returns true when the cell is a goal.</summary>
         public bool IsGoal(GridPoint point) => _goals.Contains(point);
+        /// <summary>Returns true when the cell is whitespace outside the wall-enclosed board.</summary>
+        public bool IsOutside(GridPoint point) => _outside.Contains(point);
         /// <summary>Returns true when the cell is a wall or outside the board.</summary>
         public bool IsBlocked(GridPoint point) => !IsTraversable(point);
 

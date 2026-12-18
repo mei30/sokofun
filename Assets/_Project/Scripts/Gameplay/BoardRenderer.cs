@@ -65,6 +65,9 @@ namespace Sokoban.Gameplay
                 for (int x = 0; x < definition.Width; x++)
                 {
                     var point = new GridPoint(x, y);
+                    if (definition.IsOutside(point))
+                        continue;
+
                     Vector3 position = GridToLocalPosition(point);
                     bool isFloor = definition.IsTraversable(point);
                     CreateSquare(isFloor ? "Floor" : "Wall", position, isFloor ? _floorColor : _wallColor,

@@ -11,7 +11,7 @@ namespace Sokoban
         private const string SfxVolumeKey = "sokoban.settings.sfxVolume";
         private const string BestMovesKeyPrefix = "sokoban.score.bestMoves.";
 
-        [SerializeField, Min(1)] private int _levelCount = 150;
+        [SerializeField, Min(1)] private int _levelCount = 151;
 
         /// <summary>Gets the persistent save service created by Bootstrap.</summary>
         public static SaveManager Instance { get; private set; }
