@@ -137,7 +137,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Sokoban_R01_C02
+      name: Floor_Wood_V01_R01_C02
       rect:
         serializedVersion: 2
         x: 128
@@ -159,7 +159,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R01_C03
+      name: Floor_Red_V01_R01_C03
       rect:
         serializedVersion: 2
         x: 256
@@ -181,7 +181,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R01_C04
+      name: Floor_Blue_V01_R01_C04
       rect:
         serializedVersion: 2
         x: 384
@@ -203,7 +203,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R01_C05
+      name: Floor_Green_V01_R01_C05
       rect:
         serializedVersion: 2
         x: 512
@@ -225,7 +225,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R01_C06
+      name: Floor_Steel_V01_R01_C06
       rect:
         serializedVersion: 2
         x: 640
@@ -247,7 +247,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R01_C07
+      name: Box_Wood_V01_R01_C07
       rect:
         serializedVersion: 2
         x: 768
@@ -269,7 +269,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R01_C08
+      name: Box_Red_V01_R01_C08
       rect:
         serializedVersion: 2
         x: 896
@@ -291,7 +291,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R01_C09
+      name: Box_Blue_V01_R01_C09
       rect:
         serializedVersion: 2
         x: 1024
@@ -313,7 +313,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R01_C10
+      name: Box_Green_V01_R01_C10
       rect:
         serializedVersion: 2
         x: 1152
@@ -335,7 +335,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R01_C11
+      name: Box_Steel_V01_R01_C11
       rect:
         serializedVersion: 2
         x: 1280
@@ -357,7 +357,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R01_C12
+      name: Unused_Wall_Grey_V01_R01_C12
       rect:
         serializedVersion: 2
         x: 1408
@@ -379,7 +379,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R02_C01
+      name: UI_Frame_Alt_V02_R02_C01
       rect:
         serializedVersion: 2
         x: 0
@@ -401,7 +401,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R02_C02
+      name: Floor_Wood_V02_R02_C02
       rect:
         serializedVersion: 2
         x: 128
@@ -423,7 +423,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R02_C03
+      name: Floor_Red_V02_R02_C03
       rect:
         serializedVersion: 2
         x: 256
@@ -445,7 +445,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R02_C04
+      name: Floor_Blue_V02_R02_C04
       rect:
         serializedVersion: 2
         x: 384
@@ -467,7 +467,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R02_C05
+      name: Floor_Green_V02_R02_C05
       rect:
         serializedVersion: 2
         x: 512
@@ -489,7 +489,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R02_C06
+      name: Floor_Steel_V02_R02_C06
       rect:
         serializedVersion: 2
         x: 640
@@ -511,7 +511,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R02_C07
+      name: Box_Wood_V02_R02_C07
       rect:
         serializedVersion: 2
         x: 768
@@ -533,7 +533,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R02_C08
+      name: Box_Red_V02_R02_C08
       rect:
         serializedVersion: 2
         x: 896
@@ -555,7 +555,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R02_C09
+      name: Box_Blue_V02_R02_C09
       rect:
         serializedVersion: 2
         x: 1024
@@ -577,7 +577,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R02_C10
+      name: Box_Green_V02_R02_C10
       rect:
         serializedVersion: 2
         x: 1152
@@ -599,7 +599,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R02_C11
+      name: Box_Steel_V02_R02_C11
       rect:
         serializedVersion: 2
         x: 1280
@@ -621,7 +621,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R02_C12
+      name: Unused_Wall_Grey_V02_R02_C12
       rect:
         serializedVersion: 2
         x: 1408
@@ -643,7 +643,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R02_C13
+      name: Target_Gold_R02_C13
       rect:
         serializedVersion: 2
         x: 1536
@@ -665,7 +665,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R03_C01
+      name: UI_Frame_Alt_V03_R03_C01
       rect:
         serializedVersion: 2
         x: 0
@@ -687,7 +687,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R03_C02
+      name: Floor_Wood_V03_R03_C02
       rect:
         serializedVersion: 2
         x: 128
@@ -709,7 +709,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R03_C03
+      name: Floor_Red_V03_R03_C03
       rect:
         serializedVersion: 2
         x: 256
@@ -731,7 +731,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R03_C04
+      name: Floor_Blue_V03_R03_C04
       rect:
         serializedVersion: 2
         x: 384
@@ -753,7 +753,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R03_C05
+      name: Floor_Green_V03_R03_C05
       rect:
         serializedVersion: 2
         x: 512
@@ -775,7 +775,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R03_C06
+      name: Floor_Steel_V03_R03_C06
       rect:
         serializedVersion: 2
         x: 640
@@ -797,7 +797,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R03_C07
+      name: Box_Wood_V03_R03_C07
       rect:
         serializedVersion: 2
         x: 768
@@ -819,7 +819,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R03_C08
+      name: Box_Red_V03_R03_C08
       rect:
         serializedVersion: 2
         x: 896
@@ -841,7 +841,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R03_C09
+      name: Box_Blue_V03_R03_C09
       rect:
         serializedVersion: 2
         x: 1024
@@ -863,7 +863,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R03_C10
+      name: Box_Green_V03_R03_C10
       rect:
         serializedVersion: 2
         x: 1152
@@ -885,7 +885,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R03_C11
+      name: Box_Steel_V03_R03_C11
       rect:
         serializedVersion: 2
         x: 1280
@@ -907,7 +907,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R03_C12
+      name: Unused_Wall_Grey_V03_R03_C12
       rect:
         serializedVersion: 2
         x: 1408
@@ -929,7 +929,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R03_C13
+      name: Target_Red_R03_C13
       rect:
         serializedVersion: 2
         x: 1536
@@ -951,7 +951,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R04_C01
+      name: UI_Slot_Empty_R04_C01
       rect:
         serializedVersion: 2
         x: 0
@@ -973,7 +973,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R04_C02
+      name: UI_Slot_Wood_R04_C02
       rect:
         serializedVersion: 2
         x: 128
@@ -995,7 +995,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R04_C03
+      name: UI_Slot_Red_R04_C03
       rect:
         serializedVersion: 2
         x: 256
@@ -1017,7 +1017,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R04_C04
+      name: UI_Slot_Blue_R04_C04
       rect:
         serializedVersion: 2
         x: 384
@@ -1039,7 +1039,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R04_C05
+      name: UI_Slot_Green_R04_C05
       rect:
         serializedVersion: 2
         x: 512
@@ -1061,7 +1061,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R04_C06
+      name: UI_Slot_Steel_R04_C06
       rect:
         serializedVersion: 2
         x: 640
@@ -1083,7 +1083,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R04_C07
+      name: Box_Wood_Detail_R04_C07
       rect:
         serializedVersion: 2
         x: 768
@@ -1105,7 +1105,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R04_C08
+      name: Box_Red_Detail_R04_C08
       rect:
         serializedVersion: 2
         x: 896
@@ -1127,7 +1127,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R04_C09
+      name: Box_Blue_Detail_R04_C09
       rect:
         serializedVersion: 2
         x: 1024
@@ -1149,7 +1149,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R04_C10
+      name: Box_Green_Detail_R04_C10
       rect:
         serializedVersion: 2
         x: 1152
@@ -1171,7 +1171,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R04_C11
+      name: Box_Steel_Detail_R04_C11
       rect:
         serializedVersion: 2
         x: 1280
@@ -1193,7 +1193,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R04_C12
+      name: Unused_Wall_Grey_V04_R04_C12
       rect:
         serializedVersion: 2
         x: 1408
@@ -1215,7 +1215,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R04_C13
+      name: Target_Blue_R04_C13
       rect:
         serializedVersion: 2
         x: 1536
@@ -1237,7 +1237,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R05_C01
+      name: Player_Front_01_R05_C01
       rect:
         serializedVersion: 2
         x: 0
@@ -1259,7 +1259,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R05_C02
+      name: Player_Front_02_R05_C02
       rect:
         serializedVersion: 2
         x: 128
@@ -1281,7 +1281,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R05_C03
+      name: Player_Front_03_R05_C03
       rect:
         serializedVersion: 2
         x: 256
@@ -1303,7 +1303,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R05_C04
+      name: Player_Back_01_R05_C04
       rect:
         serializedVersion: 2
         x: 384
@@ -1325,7 +1325,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R05_C05
+      name: Player_Back_02_R05_C05
       rect:
         serializedVersion: 2
         x: 512
@@ -1347,7 +1347,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R05_C06
+      name: Player_Back_03_R05_C06
       rect:
         serializedVersion: 2
         x: 640
@@ -1369,7 +1369,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R05_C07
+      name: Box_Wood_V04_R05_C07
       rect:
         serializedVersion: 2
         x: 768
@@ -1391,7 +1391,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R05_C08
+      name: Box_Red_V04_R05_C08
       rect:
         serializedVersion: 2
         x: 896
@@ -1413,7 +1413,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R05_C09
+      name: Box_Blue_V04_R05_C09
       rect:
         serializedVersion: 2
         x: 1024
@@ -1435,7 +1435,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R05_C10
+      name: Box_Green_V04_R05_C10
       rect:
         serializedVersion: 2
         x: 1152
@@ -1457,7 +1457,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R05_C11
+      name: Box_Steel_V04_R05_C11
       rect:
         serializedVersion: 2
         x: 1280
@@ -1479,7 +1479,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R05_C12
+      name: Unused_Wall_Grey_V05_R05_C12
       rect:
         serializedVersion: 2
         x: 1408
@@ -1501,7 +1501,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R05_C13
+      name: Target_Green_R05_C13
       rect:
         serializedVersion: 2
         x: 1536
@@ -1523,7 +1523,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R06_C01
+      name: Player_Front_Alt_01_R06_C01
       rect:
         serializedVersion: 2
         x: 0
@@ -1545,7 +1545,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R06_C02
+      name: Player_Front_Alt_02_R06_C02
       rect:
         serializedVersion: 2
         x: 128
@@ -1567,7 +1567,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R06_C03
+      name: Player_Front_Alt_03_R06_C03
       rect:
         serializedVersion: 2
         x: 256
@@ -1589,7 +1589,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R06_C04
+      name: Player_Front_Alt_04_R06_C04
       rect:
         serializedVersion: 2
         x: 384
@@ -1611,7 +1611,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R06_C05
+      name: Player_Front_Alt_05_R06_C05
       rect:
         serializedVersion: 2
         x: 512
@@ -1633,7 +1633,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R06_C06
+      name: Player_Front_Alt_06_R06_C06
       rect:
         serializedVersion: 2
         x: 640
@@ -1655,7 +1655,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R06_C07
+      name: Player_Portrait_01_R06_C07
       rect:
         serializedVersion: 2
         x: 768
@@ -1677,7 +1677,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R06_C08
+      name: Player_Portrait_02_R06_C08
       rect:
         serializedVersion: 2
         x: 896
@@ -1699,7 +1699,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R06_C09
+      name: Player_Silhouette_R06_C09
       rect:
         serializedVersion: 2
         x: 1024
@@ -1721,7 +1721,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R06_C10
+      name: Coin_Frame_01_R06_C10
       rect:
         serializedVersion: 2
         x: 1152
@@ -1743,7 +1743,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R06_C11
+      name: Coin_Frame_02_R06_C11
       rect:
         serializedVersion: 2
         x: 1280
@@ -1765,7 +1765,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R06_C12
+      name: Unused_Wall_Grey_V06_R06_C12
       rect:
         serializedVersion: 2
         x: 1408
@@ -1787,7 +1787,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R06_C13
+      name: Target_Silver_R06_C13
       rect:
         serializedVersion: 2
         x: 1536
@@ -1809,7 +1809,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R07_C01
+      name: Player_Side_Right_01_R07_C01
       rect:
         serializedVersion: 2
         x: 0
@@ -1831,7 +1831,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R07_C02
+      name: Player_Side_Right_02_R07_C02
       rect:
         serializedVersion: 2
         x: 128
@@ -1853,7 +1853,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R07_C03
+      name: Player_Side_Right_03_R07_C03
       rect:
         serializedVersion: 2
         x: 256
@@ -1875,7 +1875,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R07_C04
+      name: Player_Side_Left_01_R07_C04
       rect:
         serializedVersion: 2
         x: 384
@@ -1897,7 +1897,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R07_C05
+      name: Player_Side_Left_02_R07_C05
       rect:
         serializedVersion: 2
         x: 512
@@ -1919,7 +1919,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R07_C06
+      name: Player_Side_Left_03_R07_C06
       rect:
         serializedVersion: 2
         x: 640
@@ -1941,7 +1941,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R07_C07
+      name: Wall_RedBrick_V01_R07_C07
       rect:
         serializedVersion: 2
         x: 768
@@ -1963,7 +1963,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R07_C08
+      name: Wall_RedBrick_V02_R07_C08
       rect:
         serializedVersion: 2
         x: 896
@@ -1985,7 +1985,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R07_C09
+      name: Wall_GreyBlock_R07_C09
       rect:
         serializedVersion: 2
         x: 1024
@@ -2007,7 +2007,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R07_C10
+      name: Wall_TanBlock_R07_C10
       rect:
         serializedVersion: 2
         x: 1152
@@ -2029,7 +2029,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R07_C11
+      name: Floor_GreenCobble_R07_C11
       rect:
         serializedVersion: 2
         x: 1280
@@ -2051,7 +2051,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R07_C12
+      name: Floor_GreyCobble_R07_C12
       rect:
         serializedVersion: 2
         x: 1408
@@ -2073,7 +2073,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R07_C13
+      name: Floor_TanCobble_R07_C13
       rect:
         serializedVersion: 2
         x: 1536
@@ -2095,7 +2095,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R08_C01
+      name: Player_Side_Right_Alt_01_R08_C01
       rect:
         serializedVersion: 2
         x: 0
@@ -2117,7 +2117,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R08_C02
+      name: Player_Side_Right_Alt_02_R08_C02
       rect:
         serializedVersion: 2
         x: 128
@@ -2139,7 +2139,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R08_C03
+      name: Player_Side_Right_Alt_03_R08_C03
       rect:
         serializedVersion: 2
         x: 256
@@ -2161,7 +2161,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R08_C04
+      name: Player_Side_Left_Alt_01_R08_C04
       rect:
         serializedVersion: 2
         x: 384
@@ -2183,7 +2183,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R08_C05
+      name: Player_Side_Left_Alt_02_R08_C05
       rect:
         serializedVersion: 2
         x: 512
@@ -2205,7 +2205,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R08_C06
+      name: Player_Side_Left_Alt_03_R08_C06
       rect:
         serializedVersion: 2
         x: 640
@@ -2227,7 +2227,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R08_C07
+      name: Wall_RedBlock_V01_R08_C07
       rect:
         serializedVersion: 2
         x: 768
@@ -2249,7 +2249,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R08_C08
+      name: Wall_RedBlock_V02_R08_C08
       rect:
         serializedVersion: 2
         x: 896
@@ -2271,7 +2271,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R08_C09
+      name: Wall_GreyBlock_R08_C09
       rect:
         serializedVersion: 2
         x: 1024
@@ -2293,7 +2293,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R08_C10
+      name: Wall_TanBlock_R08_C10
       rect:
         serializedVersion: 2
         x: 1152
@@ -2315,7 +2315,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R08_C11
+      name: Unused_FloorFrame_Green_R08_C11
       rect:
         serializedVersion: 2
         x: 1280
@@ -2337,7 +2337,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R08_C12
+      name: Unused_FloorFrame_Grey_R08_C12
       rect:
         serializedVersion: 2
         x: 1408
@@ -2359,7 +2359,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sokoban_R08_C13
+      name: Unused_FloorFrame_Tan_R08_C13
       rect:
         serializedVersion: 2
         x: 1536
@@ -2394,108 +2394,115 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Sokoban_R01_C02: 813600992
-      Sokoban_R01_C03: 1252111820
-      Sokoban_R01_C04: 1355519879
-      Sokoban_R01_C05: 1177752029
-      Sokoban_R01_C06: 918382020
-      Sokoban_R01_C07: 1476097992
-      Sokoban_R01_C08: 1276585980
-      Sokoban_R01_C09: -1406916302
-      Sokoban_R01_C10: 41912268
-      Sokoban_R01_C11: 1146957386
-      Sokoban_R01_C12: 774132238
-      Sokoban_R02_C01: 843494042
-      Sokoban_R02_C02: -2004302230
-      Sokoban_R02_C03: -1594605976
-      Sokoban_R02_C04: -941177005
-      Sokoban_R02_C05: -1194039394
-      Sokoban_R02_C06: -1162870383
-      Sokoban_R02_C07: -526970260
-      Sokoban_R02_C08: -56474068
-      Sokoban_R02_C09: -47107348
-      Sokoban_R02_C10: 1156402787
-      Sokoban_R02_C11: -199974987
-      Sokoban_R02_C12: 763566754
-      Sokoban_R02_C13: -1752342231
-      Sokoban_R03_C01: -1499222755
-      Sokoban_R03_C02: 1634555569
-      Sokoban_R03_C03: 1840699760
-      Sokoban_R03_C04: 555954429
-      Sokoban_R03_C05: 738961664
-      Sokoban_R03_C06: -411546966
-      Sokoban_R03_C07: -587724268
-      Sokoban_R03_C08: -59146161
-      Sokoban_R03_C09: 296179929
-      Sokoban_R03_C10: -614693594
-      Sokoban_R03_C11: 1564804109
-      Sokoban_R03_C12: 1629765382
-      Sokoban_R03_C13: -119267595
-      Sokoban_R04_C01: 917572335
-      Sokoban_R04_C02: 1593546330
-      Sokoban_R04_C03: -1257059274
-      Sokoban_R04_C04: -398479428
-      Sokoban_R04_C05: 1692151426
-      Sokoban_R04_C06: -1928250352
-      Sokoban_R04_C07: 353956301
-      Sokoban_R04_C08: 343788000
-      Sokoban_R04_C09: 1343466526
-      Sokoban_R04_C10: -1845323506
-      Sokoban_R04_C11: -220609479
-      Sokoban_R04_C12: -1804140247
-      Sokoban_R04_C13: 1067667423
-      Sokoban_R05_C01: -330587622
-      Sokoban_R05_C02: 1462243632
-      Sokoban_R05_C03: 1486827576
-      Sokoban_R05_C04: 1993677402
-      Sokoban_R05_C05: -683908346
-      Sokoban_R05_C06: -1448427041
-      Sokoban_R05_C07: 1519022764
-      Sokoban_R05_C08: -591154757
-      Sokoban_R05_C09: -1885497750
-      Sokoban_R05_C10: -137738074
-      Sokoban_R05_C11: 1523012338
-      Sokoban_R05_C12: 1555005405
-      Sokoban_R05_C13: -1424759574
-      Sokoban_R06_C01: -1824245259
-      Sokoban_R06_C02: 533847062
-      Sokoban_R06_C03: -2079293037
-      Sokoban_R06_C04: 295093619
-      Sokoban_R06_C05: 1524725777
-      Sokoban_R06_C06: 549844428
-      Sokoban_R06_C07: 1895746500
-      Sokoban_R06_C08: -1467121520
-      Sokoban_R06_C09: 1407001217
-      Sokoban_R06_C10: 648753358
-      Sokoban_R06_C11: 1043220430
-      Sokoban_R06_C12: 682202605
-      Sokoban_R06_C13: -1820534727
-      Sokoban_R07_C01: 927486691
-      Sokoban_R07_C02: -1864900939
-      Sokoban_R07_C03: -1637525968
-      Sokoban_R07_C04: 1407479332
-      Sokoban_R07_C05: -116114156
-      Sokoban_R07_C06: -618343795
-      Sokoban_R07_C07: 1893523982
-      Sokoban_R07_C08: 48038212
-      Sokoban_R07_C09: 717781548
-      Sokoban_R07_C10: 493437173
-      Sokoban_R07_C11: -1851549732
-      Sokoban_R07_C12: -2100147756
-      Sokoban_R07_C13: -1083714890
-      Sokoban_R08_C01: 1938560309
-      Sokoban_R08_C02: 451566671
-      Sokoban_R08_C03: 1300485958
-      Sokoban_R08_C04: 2111754108
-      Sokoban_R08_C05: -346048780
-      Sokoban_R08_C06: -1513138718
-      Sokoban_R08_C07: -1085387050
-      Sokoban_R08_C08: -505973393
-      Sokoban_R08_C09: -468495320
-      Sokoban_R08_C10: -92038480
-      Sokoban_R08_C11: -512628383
-      Sokoban_R08_C12: 1952942032
-      Sokoban_R08_C13: 539520523
+      Box_Blue_Detail_R04_C09: 1343466526
+      Box_Blue_V01_R01_C09: -1406916302
+      Box_Blue_V02_R02_C09: -47107348
+      Box_Blue_V03_R03_C09: 296179929
+      Box_Blue_V04_R05_C09: -1885497750
+      Box_Green_Detail_R04_C10: -1845323506
+      Box_Green_V01_R01_C10: 41912268
+      Box_Green_V02_R02_C10: 1156402787
+      Box_Green_V03_R03_C10: -614693594
+      Box_Green_V04_R05_C10: -137738074
+      Box_Red_Detail_R04_C08: 343788000
+      Box_Red_V01_R01_C08: 1276585980
+      Box_Red_V02_R02_C08: -56474068
+      Box_Red_V03_R03_C08: -59146161
+      Box_Red_V04_R05_C08: -591154757
+      Box_Steel_Detail_R04_C11: -220609479
+      Box_Steel_V01_R01_C11: 1146957386
+      Box_Steel_V02_R02_C11: -199974987
+      Box_Steel_V03_R03_C11: 1564804109
+      Box_Steel_V04_R05_C11: 1523012338
+      Box_Wood_Detail_R04_C07: 353956301
+      Box_Wood_V01_R01_C07: 1476097992
+      Box_Wood_V02_R02_C07: -526970260
+      Box_Wood_V03_R03_C07: -587724268
+      Box_Wood_V04_R05_C07: 1519022764
+      Coin_Frame_01_R06_C10: 648753358
+      Coin_Frame_02_R06_C11: 1043220430
+      Floor_Blue_V01_R01_C04: 1355519879
+      Floor_Blue_V02_R02_C04: -941177005
+      Floor_Blue_V03_R03_C04: 555954429
+      Floor_GreenCobble_R07_C11: -1851549732
+      Floor_Green_V01_R01_C05: 1177752029
+      Floor_Green_V02_R02_C05: -1194039394
+      Floor_Green_V03_R03_C05: 738961664
+      Floor_GreyCobble_R07_C12: -2100147756
+      Floor_Red_V01_R01_C03: 1252111820
+      Floor_Red_V02_R02_C03: -1594605976
+      Floor_Red_V03_R03_C03: 1840699760
+      Floor_Steel_V01_R01_C06: 918382020
+      Floor_Steel_V02_R02_C06: -1162870383
+      Floor_Steel_V03_R03_C06: -411546966
+      Floor_TanCobble_R07_C13: -1083714890
+      Floor_Wood_V01_R01_C02: 813600992
+      Floor_Wood_V02_R02_C02: -2004302230
+      Floor_Wood_V03_R03_C02: 1634555569
+      Player_Back_01_R05_C04: 1993677402
+      Player_Back_02_R05_C05: -683908346
+      Player_Back_03_R05_C06: -1448427041
+      Player_Front_01_R05_C01: -330587622
+      Player_Front_02_R05_C02: 1462243632
+      Player_Front_03_R05_C03: 1486827576
+      Player_Front_Alt_01_R06_C01: -1824245259
+      Player_Front_Alt_02_R06_C02: 533847062
+      Player_Front_Alt_03_R06_C03: -2079293037
+      Player_Front_Alt_04_R06_C04: 295093619
+      Player_Front_Alt_05_R06_C05: 1524725777
+      Player_Front_Alt_06_R06_C06: 549844428
+      Player_Portrait_01_R06_C07: 1895746500
+      Player_Portrait_02_R06_C08: -1467121520
+      Player_Side_Left_01_R07_C04: 1407479332
+      Player_Side_Left_02_R07_C05: -116114156
+      Player_Side_Left_03_R07_C06: -618343795
+      Player_Side_Left_Alt_01_R08_C04: 2111754108
+      Player_Side_Left_Alt_02_R08_C05: -346048780
+      Player_Side_Left_Alt_03_R08_C06: -1513138718
+      Player_Side_Right_01_R07_C01: 927486691
+      Player_Side_Right_02_R07_C02: -1864900939
+      Player_Side_Right_03_R07_C03: -1637525968
+      Player_Side_Right_Alt_01_R08_C01: 1938560309
+      Player_Side_Right_Alt_02_R08_C02: 451566671
+      Player_Side_Right_Alt_03_R08_C03: 1300485958
+      Player_Silhouette_R06_C09: 1407001217
+      Target_Blue_R04_C13: 1067667423
+      Target_Gold_R02_C13: -1752342231
+      Target_Green_R05_C13: -1424759574
+      Target_Red_R03_C13: -119267595
+      Target_Silver_R06_C13: -1820534727
+      UI_Frame_Alt_V02_R02_C01: 843494042
+      UI_Frame_Alt_V03_R03_C01: -1499222755
+      UI_Slot_Blue_R04_C04: -398479428
+      UI_Slot_Empty_R04_C01: 917572335
+      UI_Slot_Green_R04_C05: 1692151426
+      UI_Slot_Red_R04_C03: -1257059274
+      UI_Slot_Steel_R04_C06: -1928250352
+      UI_Slot_Wood_R04_C02: 1593546330
+      Unused_FloorFrame_Green_R08_C11: -512628383
+      Unused_FloorFrame_Grey_R08_C12: 1952942032
+      Unused_FloorFrame_Tan_R08_C13: 539520523
+      Unused_FloorTarget_Grey_R08_C09: -468495320
+      Unused_Wall_Grey_V01_R01_C12: 774132238
+      Unused_Wall_Grey_V02_R02_C12: 763566754
+      Unused_Wall_Grey_V03_R03_C12: 1629765382
+      Unused_Wall_Grey_V04_R04_C12: -1804140247
+      Unused_Wall_Grey_V05_R05_C12: 1555005405
+      Unused_Wall_Grey_V06_R06_C12: 682202605
+      Wall_GreyBlock_R07_C09: 717781548
+      Wall_GreyBlock_R08_C09: -468495320
+      Wall_Grey_V01_R01_C12: 774132238
+      Wall_Grey_V02_R02_C12: 763566754
+      Wall_Grey_V03_R03_C12: 1629765382
+      Wall_Grey_V04_R04_C12: -1804140247
+      Wall_Grey_V05_R05_C12: 1555005405
+      Wall_Grey_V06_R06_C12: 682202605
+      Wall_RedBlock_V01_R08_C07: -1085387050
+      Wall_RedBlock_V02_R08_C08: -505973393
+      Wall_RedBrick_V01_R07_C07: 1893523982
+      Wall_RedBrick_V02_R07_C08: 48038212
+      Wall_TanBlock_R07_C10: 493437173
+      Wall_TanBlock_R08_C10: -92038480
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
