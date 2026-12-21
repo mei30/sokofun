@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Sokoban.Core;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 namespace Sokoban.Gameplay
 {
@@ -10,10 +11,11 @@ namespace Sokoban.Gameplay
     {
         [Header("Board")]
         [SerializeField, Min(0.1f)] private float _cellSize = 1f;
-        [SerializeField, Range(0.5f, 1f)] private float _tileFill = 0.92f;
-        [SerializeField] private Color _floorColor = new Color(0.88f, 0.87f, 0.82f);
-        [SerializeField] private Color _wallColor = new Color(0.18f, 0.25f, 0.31f);
         [SerializeField] private Color _goalColor = new Color(0.24f, 0.62f, 0.59f);
+
+        [Header("Board Tiles")]
+        [SerializeField] private TileBase _floorTile;
+        [SerializeField] private TileBase _wallTile;
 
         [Header("Entities")]
         [SerializeField, Range(0.5f, 1f)] private float _entityFill = 0.76f;
@@ -42,6 +44,8 @@ namespace Sokoban.Gameplay
         {
             if (definition == null) throw new ArgumentNullException(nameof(definition));
             if (state == null) throw new ArgumentNullException(nameof(state));
+            if (_floorTile == null) throw new InvalidOperationException("Assign a floor tile before building the board.");
+            if (_wallTile == null) throw new InvalidOperationException("Assign a wall tile before building the board.");
 
             _definition = definition;
             Transform previousRoot = _generatedRoot;
@@ -51,6 +55,19 @@ namespace Sokoban.Gameplay
             _generatedRoot.localPosition = Vector3.zero;
             _generatedRoot.localRotation = Quaternion.identity;
             _generatedRoot.localScale = Vector3.one;
+
+            var gridObject = new GameObject("BoardGrid");
+            gridObject.transform.SetParent(_generatedRoot, false);
+            gridObject.transform.localPosition = GridToLocalPosition(new GridPoint(0, 0))
+                - new Vector3(_cellSize * 0.5f, _cellSize * 0.5f, 0f);
+            Grid grid = gridObject.AddComponent<Grid>();
+            grid.cellSize = new Vector3(_cellSize, _cellSize, 1f);
+
+            var tilemapObject = new GameObject("TerrainTilemap");
+            tilemapObject.transform.SetParent(gridObject.transform, false);
+            Tilemap tilemap = tilemapObject.AddComponent<Tilemap>();
+            TilemapRenderer tilemapRenderer = tilemapObject.AddComponent<TilemapRenderer>();
+            tilemapRenderer.sortingOrder = 0;
 
             if (previousRoot != null)
             {
@@ -68,14 +85,12 @@ namespace Sokoban.Gameplay
                     if (definition.IsOutside(point))
                         continue;
 
-                    Vector3 position = GridToLocalPosition(point);
                     bool isFloor = definition.IsTraversable(point);
-                    CreateSquare(isFloor ? "Floor" : "Wall", position, isFloor ? _floorColor : _wallColor,
-                        _cellSize * _tileFill, isFloor ? 0 : 1);
+                    tilemap.SetTile(new Vector3Int(x, y, 0), isFloor ? _floorTile : _wallTile);
 
                     if (definition.IsGoal(point))
-                        CreateSquare("Goal", position + new Vector3(0f, 0f, -0.01f), _goalColor,
-                            _cellSize * 0.36f, 2);
+                        CreateSquare("Goal", GridToLocalPosition(point) + new Vector3(0f, 0f, -0.01f),
+                            _goalColor, _cellSize * 0.36f, 2);
                 }
             }
 
