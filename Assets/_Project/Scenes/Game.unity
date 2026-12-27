@@ -3308,11 +3308,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Sokoban.Gameplay.BoardRenderer
   _cellSize: 1
   _goalColor: {r: 0.24, g: 0.62, b: 0.59, a: 1}
-  _floorTile: {fileID: 11400000, guid: 7451ae50ba81accb5bbd416a513cf0be, type: 2}
-  _wallTile: {fileID: 11400000, guid: f383f127cc0b86cc8bcd373590ec0c8a, type: 2}
-  _entityFill: 0.76
-  _playerColor: {r: 0.25, g: 0.43, b: 0.76, a: 1}
-  _boxColor: {r: 0.86, g: 0.48, b: 0.22, a: 1}
+  _floorTile: {fileID: 11400000, guid: 89e3df9a703b3a50da206beeb9ab6582, type: 2}
+  _wallTile: {fileID: 11400000, guid: 9d9c6b3a433928e0cab9e19003fa37f5, type: 2}
+  _entityFill: 0.88
+  _playerSprite: {fileID: -330587622, guid: ce0671698e7fc7842b93e270a9363392, type: 3}
+  _boxSprite: {fileID: 296179929, guid: ce0671698e7fc7842b93e270a9363392, type: 3}
 --- !u!114 &2121563932
 MonoBehaviour:
   m_ObjectHideFlags: 0

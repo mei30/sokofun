@@ -6,7 +6,7 @@ using UnityEngine.Tilemaps;
 
 namespace Sokoban.Gameplay
 {
-    /// <summary>Builds placeholder board and entity views from authoritative Sokoban data.</summary>
+    /// <summary>Builds board and entity views from authoritative Sokoban data.</summary>
     public sealed class BoardRenderer : MonoBehaviour
     {
         [Header("Board")]
@@ -18,9 +18,9 @@ namespace Sokoban.Gameplay
         [SerializeField] private TileBase _wallTile;
 
         [Header("Entities")]
-        [SerializeField, Range(0.5f, 1f)] private float _entityFill = 0.76f;
-        [SerializeField] private Color _playerColor = new Color(0.25f, 0.43f, 0.76f);
-        [SerializeField] private Color _boxColor = new Color(0.86f, 0.48f, 0.22f);
+        [SerializeField, Range(0.5f, 1f)] private float _entityFill = 0.88f;
+        [SerializeField] private Sprite _playerSprite;
+        [SerializeField] private Sprite _boxSprite;
 
         private readonly List<Transform> _boxViews = new List<Transform>();
         private Transform _generatedRoot;
@@ -46,6 +46,8 @@ namespace Sokoban.Gameplay
             if (state == null) throw new ArgumentNullException(nameof(state));
             if (_floorTile == null) throw new InvalidOperationException("Assign a floor tile before building the board.");
             if (_wallTile == null) throw new InvalidOperationException("Assign a wall tile before building the board.");
+            if (_playerSprite == null) throw new InvalidOperationException("Assign a player sprite before building the board.");
+            if (_boxSprite == null) throw new InvalidOperationException("Assign a box sprite before building the board.");
 
             _definition = definition;
             Transform previousRoot = _generatedRoot;
@@ -94,13 +96,15 @@ namespace Sokoban.Gameplay
                 }
             }
 
-            _playerView = CreateSquare("Player", GridToLocalPosition(state.PlayerPosition) + new Vector3(0f, 0f, -0.02f),
-                _playerColor, _cellSize * _entityFill, 4).transform;
+            _playerView = CreateSprite("Player", _playerSprite,
+                GridToLocalPosition(state.PlayerPosition) + new Vector3(0f, 0f, -0.02f),
+                _cellSize * _entityFill, 4).transform;
 
             for (int i = 0; i < state.BoxPositions.Count; i++)
             {
-                Transform box = CreateSquare("Box", GridToLocalPosition(state.BoxPositions[i]) + new Vector3(0f, 0f, -0.03f),
-                    _boxColor, _cellSize * _entityFill, 5).transform;
+                Transform box = CreateSprite("Box", _boxSprite,
+                    GridToLocalPosition(state.BoxPositions[i]) + new Vector3(0f, 0f, -0.03f),
+                    _cellSize * _entityFill, 5).transform;
                 _boxViews.Add(box);
             }
 
@@ -143,6 +147,19 @@ namespace Sokoban.Gameplay
             SpriteRenderer renderer = tile.AddComponent<SpriteRenderer>();
             renderer.sprite = WhiteSquareSprite.Value;
             renderer.color = color;
+            renderer.sortingOrder = sortingOrder;
+            return renderer;
+        }
+
+        private SpriteRenderer CreateSprite(string objectName, Sprite sprite, Vector3 localPosition, float size, int sortingOrder)
+        {
+            var entity = new GameObject(objectName);
+            entity.transform.SetParent(_generatedRoot, false);
+            entity.transform.localPosition = localPosition;
+            entity.transform.localScale = new Vector3(size, size, 1f);
+
+            SpriteRenderer renderer = entity.AddComponent<SpriteRenderer>();
+            renderer.sprite = sprite;
             renderer.sortingOrder = sortingOrder;
             return renderer;
         }
