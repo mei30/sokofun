@@ -1,0 +1,7 @@
+﻿<Solution>
+  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="Sokoban.Core.csproj" />
+  <Project Path="Assembly-CSharp-Editor.csproj" />
+  <Project Path="Sokoban.Levels.csproj" />
+  <Project Path="Sokoban.EditModeTests.csproj" />
+</Solution>
