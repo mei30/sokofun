@@ -3307,7 +3307,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sokoban.Gameplay.BoardRenderer
   _cellSize: 1
-  _goalColor: {r: 0.24, g: 0.62, b: 0.59, a: 1}
+  _goalSprite: {fileID: -1424759574, guid: ce0671698e7fc7842b93e270a9363392, type: 3}
   _floorTile: {fileID: 11400000, guid: 89e3df9a703b3a50da206beeb9ab6582, type: 2}
   _wallTile: {fileID: 11400000, guid: 9d9c6b3a433928e0cab9e19003fa37f5, type: 2}
   _entityFill: 0.88
