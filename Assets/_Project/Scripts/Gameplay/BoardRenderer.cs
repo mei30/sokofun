@@ -11,7 +11,7 @@ namespace Sokoban.Gameplay
     {
         [Header("Board")]
         [SerializeField, Min(0.1f)] private float _cellSize = 1f;
-        [SerializeField] private Color _goalColor = new Color(0.24f, 0.62f, 0.59f);
+        [SerializeField] private Sprite _goalSprite;
 
         [Header("Board Tiles")]
         [SerializeField] private TileBase _floorTile;
@@ -46,6 +46,7 @@ namespace Sokoban.Gameplay
             if (state == null) throw new ArgumentNullException(nameof(state));
             if (_floorTile == null) throw new InvalidOperationException("Assign a floor tile before building the board.");
             if (_wallTile == null) throw new InvalidOperationException("Assign a wall tile before building the board.");
+            if (_goalSprite == null) throw new InvalidOperationException("Assign a goal sprite before building the board.");
             if (_playerSprite == null) throw new InvalidOperationException("Assign a player sprite before building the board.");
             if (_boxSprite == null) throw new InvalidOperationException("Assign a box sprite before building the board.");
 
@@ -91,8 +92,8 @@ namespace Sokoban.Gameplay
                     tilemap.SetTile(new Vector3Int(x, y, 0), isFloor ? _floorTile : _wallTile);
 
                     if (definition.IsGoal(point))
-                        CreateSquare("Goal", GridToLocalPosition(point) + new Vector3(0f, 0f, -0.01f),
-                            _goalColor, _cellSize * 0.36f, 2);
+                        CreateGoalMarker(GridToLocalPosition(point) + new Vector3(0f, 0f, -0.01f),
+                            _goalSprite, _cellSize * 0.72f, 2);
                 }
             }
 
@@ -137,16 +138,15 @@ namespace Sokoban.Gameplay
             return new Vector3(x, y, 0f);
         }
 
-        private SpriteRenderer CreateSquare(string objectName, Vector3 localPosition, Color color, float size, int sortingOrder)
+        private SpriteRenderer CreateGoalMarker(Vector3 localPosition, Sprite sprite, float size, int sortingOrder)
         {
-            var tile = new GameObject(objectName);
+            var tile = new GameObject("GoalMarker");
             tile.transform.SetParent(_generatedRoot, false);
             tile.transform.localPosition = localPosition;
             tile.transform.localScale = new Vector3(size, size, 1f);
 
             SpriteRenderer renderer = tile.AddComponent<SpriteRenderer>();
-            renderer.sprite = WhiteSquareSprite.Value;
-            renderer.color = color;
+            renderer.sprite = sprite;
             renderer.sortingOrder = sortingOrder;
             return renderer;
         }
@@ -164,25 +164,5 @@ namespace Sokoban.Gameplay
             return renderer;
         }
 
-        private static class WhiteSquareSprite
-        {
-            private static Sprite _value;
-
-            public static Sprite Value
-            {
-                get
-                {
-                    if (_value == null)
-                    {
-                        Texture2D texture = Texture2D.whiteTexture;
-                        _value = Sprite.Create(texture,
-                            new Rect(0f, 0f, texture.width, texture.height),
-                            new Vector2(0.5f, 0.5f), texture.width);
-                    }
-
-                    return _value;
-                }
-            }
-        }
     }
 }
